@@ -66,6 +66,19 @@ let widgetOpen = false;
 let widgetFramesAvailable = false;
 let latestWidgetAnswer = '';
 let lastWidgetClientAt = 0;
+const configuredOrigins = new Set((process.env.ALLOWED_ORIGINS || '').split(',').map(origin => origin.trim()).filter(Boolean));
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (configuredOrigins.has(origin)) return true;
+  try {
+    const url = new URL(origin);
+    return (url.protocol === 'https:' && url.hostname.endsWith('.netlify.app')) ||
+      (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname));
+  } catch {
+    return false;
+  }
+}
 
 async function readJsonBody(req, maxLength = 100_000) {
   let raw = '';
@@ -144,6 +157,18 @@ async function fetchOpenAI(payload) {
 const server = createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  const origin = req.headers.origin;
+  const originAllowed = isAllowedOrigin(origin);
+  if (origin && originAllowed) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    res.writeHead(originAllowed ? 204 : 403);
+    return res.end();
+  }
   if (req.method === 'GET' && req.url === '/api/status') {
     await loadEnv();
     res.writeHead(200, { 'Content-Type': 'application/json' });
