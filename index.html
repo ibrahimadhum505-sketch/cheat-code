@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <meta name="description" content="A focused, private-feeling space to think with AI." />
+  <title>Mono Chat · Screen Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="widget.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row"><a class="brand" href="#" aria-label="Mono home"><span
+            class="brand-mark"><i></i><i></i><i></i></span>mono<span class="brand-dot">.</span></a><button
+          class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close sidebar">×</button></div>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span><span>New conversation</span><kbd>⌘
+          K</kbd></button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span class="nav-icon">◉</span> All chats <span class="nav-count"
+          id="chatCount">01</span></button>
+      <div class="history-heading"><span class="side-label">RECENT</span><button class="text-button"
+          id="clearHistory">Clear</button></div>
+      <div class="chat-list" id="chatList"></div>
+      <div class="sidebar-bottom">
+        <div class="mini-plan">
+          <div class="plan-top"><span class="live-dot"></span> API connection <span class="plan-state"
+              id="connectionState">checking</span></div>
+          <div class="plan-detail">Your key stays on this device.</div><button class="key-hint"
+            id="keyHint"><span>↗</span> Configure API key</button>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">M</div>
+          <div>
+            <div class="profile-name">My workspace</div>
+            <div class="profile-sub">Personal account</div>
+          </div><button class="icon-btn dots" aria-label="More options">···</button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <main class="main-area">
+      <header class="topbar"><button class="icon-btn menu-toggle" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <div class="breadcrumb"><span class="crumb-muted">Workspace</span><span class="crumb-slash">/</span><span
+            id="conversationTitle">New conversation</span></div>
+        <div class="topbar-right"><span class="model-dot"></span><select id="modelSelect" aria-label="Choose model">
+            <option value="gpt-5.4-mini">GPT-5.4 mini</option>
+            <option value="gpt-5.4">GPT-5.4</option>
+            <option value="gpt-4o">GPT-4o</option>
+            <option value="gpt-4o-mini">GPT-4o mini</option>
+          </select><span class="top-divider"></span><button class="icon-btn" id="usageToggle"
+            aria-label="Toggle token usage" title="Token usage">◴</button></div>
+      </header>
+      <section class="content-layout">
+        <div class="chat-column">
+          <div class="messages" id="messages">
+            <section class="welcome" id="welcome">
+              <div class="welcome-kicker"><span class="sparkle">✳</span> YOUR SPACE TO THINK</div>
+              <h1>A little more<br /><span>clarity,</span> on demand.</h1>
+              <p>Ask the big question. Untangle the small one.<br class="desktop-break" /> We’ll figure it out together.
+              </p>
+              <div class="suggestions"><button class="suggestion"
+                  data-prompt="Help me think through a decision I’m stuck on."><span
+                    class="suggestion-icon">↗</span><span><b>Think it through</b><small>Get unstuck on a tricky
+                      decision</small></span><span class="suggestion-arrow">↗</span></button><button class="suggestion"
+                  data-prompt="Explain a complex idea simply, with a helpful example."><span
+                    class="suggestion-icon">⌘</span><span><b>Make it make sense</b><small>Break down a complex
+                      idea</small></span><span class="suggestion-arrow">↗</span></button><button class="suggestion"
+                  data-prompt="Help me write a thoughtful, clear first draft about "><span
+                    class="suggestion-icon">✎</span><span><b>Find the right words</b><small>Start a draft from a blank
+                      page</small></span><span class="suggestion-arrow">↗</span></button><button class="suggestion"
+                  data-prompt="Give me three creative ideas for "><span class="suggestion-icon">✳</span><span><b>Explore
+                      an idea</b><small>See it from a fresh angle</small></span><span
+                    class="suggestion-arrow">↗</span></button></div>
+            </section>
+          </div>
+          <div class="composer-wrap">
+            <div class="composer" id="composer"><textarea id="messageInput" rows="1" placeholder="Ask anything…"
+                aria-label="Message Mono"></textarea>
+              <div class="composer-footer">
+                <div class="composer-hint"><span class="composer-sparkle">✳</span><span>Thoughtful answers, one prompt
+                    at a time</span></div>
+                <div class="composer-actions"><span class="key-hint-desktop">↵ to send</span><button class="send-btn"
+                    id="sendButton" aria-label="Send message"><span>↑</span></button></div>
+              </div>
+            </div>
+            <p class="disclaimer">AI can make mistakes. Check important information.</p>
+          </div>
+        </div>
+        <aside class="usage-panel" id="usagePanel">
+          <div class="usage-panel-head">
+            <div>
+              <div class="panel-eyebrow"><span class="live-dot"></span> LIVE OVERVIEW</div>
+              <h2>Token usage</h2>
+            </div><button class="icon-btn panel-close" id="closeUsage" aria-label="Hide token usage">×</button>
+          </div>
+          <p class="usage-intro">A clear view of what your conversations use.</p>
+          <div class="usage-total">
+            <div class="stat-label">TOTAL TOKENS <span class="info-dot"
+                title="Actual usage reported by the OpenAI API">i</span></div>
+            <div class="total-number" id="totalTokens">0</div>
+            <div class="stat-foot"><span class="trend-mark">↗</span> Across all conversations</div>
+          </div>
+          <div class="split-stats">
+            <div class="split-card">
+              <div class="stat-label">INPUT <span class="in-dot"></span></div><strong id="inputTokens">0</strong><span
+                class="split-caption">tokens sent</span>
+            </div>
+            <div class="split-card">
+              <div class="stat-label">OUTPUT <span class="out-dot"></span></div><strong
+                id="outputTokens">0</strong><span class="split-caption">tokens received</span>
+            </div>
+          </div>
+          <div class="usage-history-title">
+            <div><span>Usage history</span><small>Per response · newest first</small></div><button class="text-button"
+              id="clearUsage">Reset</button>
+          </div>
+          <div class="usage-list" id="usageList">
+            <div class="empty-usage"><span>◴</span>
+              <p>Your token activity will<br />show up here.</p>
+            </div>
+          </div>
+          <div class="usage-note"><span>i</span>
+            <p>Counts come from the API response, so totals reflect actual token usage.</p>
+          </div>
+        </aside>
+        <aside class="screen-widget hidden" id="screenWidget" aria-label="Screen companion" aria-hidden="true">
+          <div class="screen-widget-head">
+            <div>
+              <div class="panel-eyebrow"><span class="live-dot"></span> MONO / SCREEN COMPANION</div>
+              <h2>Think with what's on screen.</h2>
+            </div>
+            <button class="icon-btn" id="closeScreenWidget" aria-label="Close screen companion">×</button>
+          </div>
+          <p class="screen-widget-intro">Capture frames, send them together, and write the answer into your active app.</p>
+          <div class="screen-widget-shortcuts">
+            <span><kbd>CTRL + T</kbd> Capture</span>
+            <span><kbd>CTRL + S</kbd> Send</span>
+            <span><kbd>CTRL + Y</kbd> Type answer</span>
+            <span><kbd>CTRL + O</kbd> Close widget</span>
+            <span><kbd>CTRL + C</kbd> Clear frames</span>
+          </div>
+          <div class="screen-widget-actions">
+            <span class="side-label">CAPTURED FRAMES</span>
+            <span class="widget-frame-count" id="widgetFrameCount">0 / 8</span>
+            <button class="widget-capture" id="widgetCapture">Capture</button>
+            <button class="widget-send" id="widgetSend">Send frames</button>
+          </div>
+          <div class="widget-frames" id="widgetFrames">
+            <p class="widget-empty">No frames yet. Press Ctrl + T while the screen you want is visible.</p>
+          </div>
+          <div class="screen-widget-footer">
+            <span id="widgetStatus">Ready</span>
+            <button class="text-button" id="widgetClear">Clear frames</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <div class="widget-toast" id="widgetToast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,18 @@
+﻿Category,Word_or_Phrase,Grammatical_Type,Usage_Rules_and_Collocations,Example_Sentence
+Paraphrasing_Leadins,It is often claimed that / It is widely believed that,Passive Formula,Standard lead-in phrase to paraphrase background statements,It is often claimed that modern technology reduces reading habits.
+Paraphrasing_Leadins,contemporary society / in recent years,Noun/Time Phrase,"Paraphrases ""today"" or ""nowadays"" naturally","In contemporary society, individuals rely heavily on digital devices."
+Thesis_Outlines,This essay will examine... and suggest...,Future Verb Phrase,Mandatory outline formula for Causes & Solutions essays,This essay will examine the causes of this trend and suggest practical solutions.
+Thesis_Outlines,I completely agree with this view because...,Opinion Formula,Clear thesis statement for Opinion (Agree/Disagree) essays,I completely agree with this view because reading fosters cognitive development.
+Topic_Flags,The primary cause of this issue is...,Noun Phrase Flag,Clear topic sentence flag for Body 1 in causes essay,The primary cause of this issue is the prevalence of social media platforms.
+Topic_Flags,One effective measure to address this is...,Noun Phrase Flag,Clear topic sentence flag for Body 2 in solutions essay,One effective measure to address this is for schools to introduce daily reading hours.
+Topic_Flags,"On the one hand, proponents argue that...",Transition Flag,Topic sentence flag for Viewpoint 1 in Discuss Both Views essay,"On the one hand, proponents argue that free higher education promotes equality."
+Topic_Flags,"On the other hand, opponents contend that...",Transition Flag,Topic sentence flag for Viewpoint 2 in Discuss Both Views essay,"On the other hand, opponents contend that university funding places a burden on taxpayers."
+Explanation_Linkers,This is due to the fact that / This is because,Conjunction Phrase,Introduces logical step-by-step reasoning for a 10-year-old,This is because social media notifications constantly interrupt focused attention.
+Explanation_Linkers,"In other words, / Put simply,",Transition Adverb,"Clarifies complex ideas in simple, transparent terms","In other words, smartphones offer instant gratification compared to books."
+Example_Introducers,"For instance, / For example,",Transition Adverb,"Introduces a concrete, real-world supporting example","For instance, many young adults spend over three hours daily on short video platforms."
+Example_Introducers,A clear illustration of this is...,Noun Phrase,Formal example intro phrase,A clear illustration of this is the implementation of mandatory library periods in Asian schools.
+Cause_Effect,leads to / results in / contributes to,Transitive Verb,Expresses direct cause-and-effect relationships,Excessive screen time leads to reduced attention spans among adolescents.
+Cause_Effect,"As a consequence, / Consequently,",Sentence Adverb,Links cause paragraph sentences to their outcome,"Consequently, fewer young people choose to read fiction in their leisure time."
+Solution_Proposals,should set aside time to / ought to encourage,Modal Verb Phrase,Expresses practical solution recommendations cleanly,Families should set aside dedicated time for reading together each evening.
+Conclusion_Summarizers,"In conclusion, / To summarize,",Sentence Adverb,MANDATORY opening phrase for Paragraph 4 conclusion,"In conclusion, while screen addiction reduces reading, educational programs offer a solution."
+Conclusion_Summarizers,"although [Viewpoint 1], I believe [Viewpoint 2]",Subordinate Clause,Summarizes opposing view while reiterating final opinion,"Although digital media is convenient, I believe physical books offer superior learning benefits."
