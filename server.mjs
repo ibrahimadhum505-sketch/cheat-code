@@ -347,4 +347,4 @@ const server = createServer(async (req, res) => {
 
 await loadEnv();
 const port = Number(process.env.PORT || 3000);
-server.listen(port, '127.0.0.1', () => console.log(`Mono Chat is running at http://localhost:${port}`));
+server.listen(port, '0.0.0.0', () => console.log(`Mono Chat is running at http://localhost:${port}`));
