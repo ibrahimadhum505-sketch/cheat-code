@@ -1,0 +1,45 @@
+﻿Essay_Type,Prompt_Recognition_Triggers,Primary_Objective,Introduction_Structure,Main_Body_1_Structure,Main_Body_2_Structure,Conclusion_Structure,Tactics_and_Model_Templates
+1. Opinion Essay (Agree / Disagree),"""To what extent do you agree or disagree?"" / ""Do you agree or disagree?""","State a clear, consistent opinion throughout the essay and support it with two main body points.","Sentence 1: Paraphrase prompt statement.
+Sentence 2: State clear opinion (agree or disagree).
+Sentence 3-4: Outline Main Idea 1 and Main Idea 2 supporting opinion.","Topic Sentence: State Main Idea 1 supporting your opinion.
+Sentences 2-3: Explain Main Idea 1 clearly.
+Sentence 4: Give relevant supporting example.","Topic Sentence: State Main Idea 2 supporting your opinion.
+Sentences 2-3: Explain Main Idea 2 clearly.
+Sentence 4: Give relevant supporting example.","Sentence 1: Restate your clear opinion.
+Sentence 2: Summarize Main Idea 1 and Main Idea 2.",Single Stance Advantage: Choose 100% agree or 100% disagree. A clear single stance is much easier to defend than a balanced view.
+2. Discuss Both Views (& Give Opinion),"""Discuss both views and give your opinion.""",Provide a balanced discussion of both opposing viewpoints and clearly state your personal opinion/stance.,"Sentence 1: Paraphrase prompt statement.
+Sentence 2: Outline Viewpoint 1 (opposing/negative).
+Sentence 3: Outline Viewpoint 2 (supporting/positive).
+Sentence 4: State your personal opinion.","Topic Sentence: State Viewpoint 1.
+Sentences 2-3: Explain why people hold Viewpoint 1.
+Sentence 4: Give relevant example.
+Sentence 5: State why you disagree with or find Viewpoint 1 limited.","Topic Sentence: State Viewpoint 2.
+Sentences 2-3: Explain why people hold Viewpoint 2.
+Sentence 4: Give relevant example.
+Sentence 5: State why you agree with Viewpoint 2.","Sentence 1: Restate that both sides have valid arguments.
+Sentence 2: Reiterate your final opinion supporting Viewpoint 2.",Balanced Evaluation: You must evaluate Viewpoint 1 fairly before explaining why Viewpoint 2 is stronger.
+3. Causes & Solutions (or Problems & Solutions),"""What are the causes of this, and what solutions can be taken?"" / ""What problems are associated...?""","Identify 2 primary causes (or problems) and propose 2 practical, effective solutions.","Sentence 1: Paraphrase background statement.
+Sentence 2: Outline 2 main causes.
+Sentence 3: Outline 2 main solutions.","Topic Sentence: Announce the main causes.
+Sentences 2-3: Explain Cause 1 in detail.
+Sentences 4-5: Explain Cause 2 + supporting example.","Topic Sentence: Announce the main solutions.
+Sentences 2-3: Explain Solution 1 in detail.
+Sentences 4-5: Explain Solution 2 + supporting example.","Sentence 1: Summarize the main causes/problems.
+Sentence 2: Summarize the proposed solutions.","No Opinion Needed: Do NOT include personal opinion phrases (""I believe""). Keep body split cleanly between causes and solutions."
+4. Advantages & Disadvantages Essay,"""What are the advantages and disadvantages of...?"" / ""Do the advantages outweigh the disadvantages?""",Analyze both the positive and negative aspects of a development or trend.,"Sentence 1: Paraphrase background statement.
+Sentence 2: Outline 2 main advantages.
+Sentence 3: Outline 2 main disadvantages.
+(Optional: State which outweighs if prompted).","Topic Sentence: State Advantage 1.
+Sentences 2-3: Explain Advantage 1.
+Topic/Sentence 4: State Advantage 2 + supporting example.","Topic Sentence: State Disadvantage 1.
+Sentences 2-3: Explain Disadvantage 1.
+Topic/Sentence 4: State Disadvantage 2 + supporting example.","Sentence 1: Summarize both advantages and disadvantages.
+Sentence 2: Conclude with final overview statement (or restate which outweighs).","Outweigh Prompts: If asked if advantages outweigh disadvantages, explicitly state your position in both intro and conclusion."
+5. Two-Part / Double Question Essay,"Prompt contains 2 distinct direct questions (e.g., ""Why is this happening? Is this a positive development?"")",Directly answer both distinct questions in equal depth across two body paragraphs.,"Sentence 1: Paraphrase background statement.
+Sentence 2: Directly answer Question 1.
+Sentence 3: Directly answer Question 2.","Topic Sentence: Directly state answer to Question 1.
+Sentences 2-3: Explain answer to Question 1 in detail.
+Sentence 4: Supporting example for Question 1.","Topic Sentence: Directly state answer to Question 2.
+Sentences 2-3: Explain answer to Question 2 in detail.
+Sentence 4: Supporting example for Question 2.","Sentence 1: Summarize answer to Question 1.
+Sentence 2: Summarize answer to Question 2.",Equal Weight: Treat both questions with equal importance; allocate 1 dedicated body paragraph to each question.

@@ -1,0 +1,29 @@
+﻿Question_Type,Classification,Primary_Purpose,Overview_Strategy,Paragraph_3_Details_1_Grouping,Paragraph_4_Details_2_Grouping,Tactics_and_Techniques,Model_Answer_Structure_Template
+1. Line Graph,Dynamic (Over time),To show changes and trends over a period of time and compare trajectories across categories.,State overall upward/downward trends and the highest/lowest overall lines across the entire timeline.,"Group by highest/most changing lines OR by the first time chunk (e.g., 2000-2010). Describe starting points, peaks, and major trends with data.","Group by lowest/stable lines OR by the second time chunk (e.g., 2010-2020). Complete remaining data trends with data.",Chunking Technique: Divide long timelines into 2-3 logical time periods rather than reporting year by year.,"Para 1: Paraphrase line graph prompt.
+Para 2: Overall, [Line A] rose dramatically to become the highest, while [Line B] fell sharply.
+Para 3: [Line A & B detailed figures].
+Para 4: [Line C & D detailed figures]."
+2. Bar Chart,Static (Single point) or Dynamic (Multi-year),To compare distinct categories or compare category changes across specific years.,"Identify highest category, lowest category, and general ranking or direction of movement across categories.",Group categories in the top half (highest spending/values) and compare them with specific figures.,Group categories in the bottom half (lowest spending/values) and compare them with specific figures.,"Ranking Technique: Use comparative/superlative structures (by far the highest, second most popular, significantly lower).","Para 1: Paraphrase bar chart prompt.
+Para 2: Overall, [Category A] accounted for the highest figure, whereas [Category E] was the lowest.
+Para 3: [High categories figures].
+Para 4: [Low categories figures]."
+3. Pie Chart,Static or Dynamic,"To show proportions, percentages, or market shares of a whole across categories.","Identify largest pie slices, smallest pie slices, or dominant shifts between pie charts.","Group dominant pie slices (e.g., largest proportions comprising over 50% of the total).","Group smaller or remaining pie slices (e.g., minor categories making up small fractions).","Proportional Vocabulary: Use fractions and percentage equivalents (over a third, a quarter, just over a tenth, accounted for).","Para 1: Paraphrase pie chart prompt.
+Para 2: Overall, [Slice A] represented the largest share, while [Slice B] comprised the smallest.
+Para 3: [Dominant slices figures].
+Para 4: [Minor slices figures]."
+4. Table,Static or Dynamic,To present detailed numeric data across multiple rows and columns cleanly.,"Focus on overall maximum/minimum values, highest row/column totals, or general trends.",Group highest value rows/columns or key high-performing data segments with figures.,Group lowest value rows/columns or key low-performing data segments with figures.,Data Grid Selection: Never copy the whole table; pick 4-6 key data points that illustrate the main patterns.,"Para 1: Paraphrase table prompt.
+Para 2: Overall, [Row A] recorded the highest values, while [Row C] was the lowest.
+Para 3: [Key high data points].
+Para 4: [Key low data points]."
+5. Two Charts (Mixed),Dynamic & Static Combination,"To synthesize two separate data sources (e.g., Line Graph + Pie Chart) into one coherent report.",Select 1-2 key features from Chart 1 AND 1-2 key features from Chart 2 (maximum 4 key features total).,Dedicated entirely to Chart 1: Full detailed breakdown of the first chart with specific figures.,Dedicated entirely to Chart 2: Full detailed breakdown of the second chart with specific figures and any cross-links.,"Chart Isolation & Linkage: Keep details logically separated by chart. Join introduction with ""and"".","Para 1: The line graph shows X, and the pie chart illustrates Y.
+Para 2: Overall, [Chart 1 key feature], while [Chart 2 key feature].
+Para 3: [Chart 1 full data].
+Para 4: [Chart 2 full data]."
+6. Process Diagram,Sequential (Man-made or Natural),"To describe a step-by-step sequence of operations, manufacturing, or natural biological cycle.","State total number of stages, linear vs. cyclical nature, initial input/raw material, and final output/end product (plus byproducts).","Describe the first half of stages (e.g., Stages 1 to 4) sequentially without numerical data.","Describe the second half of stages (e.g., Stages 5 to 8) to the final end product and byproduct.","Passive Voice & Sequencers: Use passive voice for man-made processes (is picked, are converted) and active voice for natural cycles. Use sequence linkers (first, next, subsequently).","Para 1: Paraphrase process prompt.
+Para 2: Overall, this is an 8-stage linear process starting with [Raw Material] and culminating in [End Product].
+Para 3: [First half stages].
+Para 4: [Second half stages]."
+7. Map,Spatial / Historical Transformation,"To show geographic, urban, or structural changes to an area/town between two dates or past vs. present.","Identify main overall structural shifts (e.g., urban expansion, industrialization, replacement of green space with residential/commercial features).",Describe Map 1 (initial layout/original state of the area) highlighting key landmarks and layout.,"Describe Map 2 (modern layout/transformed state), emphasizing additions, removals, replacements, and expansions.","Spatial Compass & Change Verbs: Use compass directions (north-east, south of) and specific change verbs (demolished, constructed, expanded, replaced by).","Para 1: Paraphrase map prompt.
+Para 2: Overall, the town underwent significant modernization, with green spaces replaced by commercial facilities.
+Para 3: [Original map layout].
+Para 4: [Transformed map features]."
