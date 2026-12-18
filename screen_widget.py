@@ -314,6 +314,7 @@ def hotkey_message_loop():
     user32.PeekMessageW(ctypes.byref(message), None, 0, 0, 0)
     user32.SetTimer(None, 1, 50, None)
     registered = set()
+    failed = set()
 
     def update_hotkeys():
         connected = has_client()
@@ -331,11 +332,16 @@ def hotkey_message_loop():
         for hotkey_id in registered - desired:
             user32.UnregisterHotKey(None, hotkey_id)
         registered.difference_update(registered - desired)
+        failed.intersection_update(desired)
 
         for hotkey_id in desired - registered:
             key = HOTKEYS[hotkey_id][1]
             if user32.RegisterHotKey(None, hotkey_id, MOD_CONTROL | MOD_NOREPEAT, key):
                 registered.add(hotkey_id)
+                failed.discard(hotkey_id)
+            elif hotkey_id not in failed:
+                print(f'Could not register Ctrl+{chr(key)} (Windows error {ctypes.get_last_error()}). Another app may already be using it.', flush=True)
+                failed.add(hotkey_id)
 
     while user32.GetMessageW(ctypes.byref(message), None, 0, 0) > 0:
         if message.message == WM_TIMER:

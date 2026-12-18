@@ -12,7 +12,7 @@ A responsive, black-and-white OpenAI chat interface. Conversations and actual AP
 ## Screen companion widget (Windows)
 
 1. Install the Python dependency once: `py -3 -m pip install -r requirements.txt`.
-2. Start the web app, then double-click `launch_widget.bat` (or run `npm run widget`). This starts a background desktop helper; it does not open another window.
+2. Start the web app, then double-click `launch_widget.bat` (or run `npm run widget`). The launcher uses the `python` command on PATH, installs the helper dependency if needed, and keeps a console window open so startup and hotkey errors are visible. Keep that window open while using the helper.
 3. While the Mono Chat page is open in Chrome, press **Ctrl+O** from any app or page to open or close its in-page panel. With the panel open, **Ctrl+T** captures the current desktop (up to 8 frames), **Ctrl+S** sends the frames, and **Ctrl+C** clears them. The panel stays in Mono and hides briefly during capture. You can also use its buttons.
 4. Mono reads visible questions from the screenshots and adds the answer to the current chat. Focus the app where you want the answer and press **Ctrl+Y** to type it there.
 
