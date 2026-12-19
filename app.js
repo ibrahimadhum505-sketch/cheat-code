@@ -172,13 +172,36 @@ $('#keyHint').addEventListener('click', () => alert('Create a .env file in the p
 document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); newChat(); } });
 const quietIntro = $('#quietIntro');
 const quietPhrase = $('#quietPhrase');
-if (sessionStorage.getItem('mono-quiet-intro-passed') === 'true') quietIntro.classList.add('quiet-intro-dismissed');
+const setupTablePanel = $('#setupTablePanel');
+if (sessionStorage.getItem('mono-quiet-intro-v2-passed') === 'true') quietIntro.classList.add('quiet-intro-dismissed');
 quietPhrase.addEventListener('input', () => {
-  if (quietPhrase.value.trim().toLowerCase() !== 'hii') return;
-  sessionStorage.setItem('mono-quiet-intro-passed', 'true');
-  quietIntro.classList.add('quiet-intro-dismissed');
-  window.setTimeout(() => quietIntro.remove(), 650);
+  const phrase = quietPhrase.value.trim().toLowerCase();
+  setupTablePanel.hidden = phrase !== 'weee';
+  if (phrase === 'hii') {
+    sessionStorage.setItem('mono-quiet-intro-v2-passed', 'true');
+    quietIntro.classList.add('quiet-intro-dismissed');
+    window.setTimeout(() => quietIntro.remove(), 650);
+  }
 });
+document.querySelectorAll('.copy-command').forEach(button => button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+    button.textContent = '✓';
+    window.setTimeout(() => { button.textContent = '▢'; }, 1000);
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = button.dataset.copy;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    button.textContent = copied ? '✓' : '!';
+    window.setTimeout(() => { button.textContent = '▢'; }, 1000);
+  }
+}));
 render();
 fetch('/api/status').then(response => response.json()).then(status => {
   $('#connectionState').textContent = status.configured ? 'ready' : 'setup needed';

@@ -168,13 +168,26 @@
   <div class="widget-toast" id="widgetToast" role="status" aria-live="polite" hidden></div>
   <section class="quiet-intro" id="quietIntro" aria-label="Mono quiet mode">
     <a class="quiet-brand" href="#" aria-label="Mono home"><span class="quiet-brand-mark">m</span>mono<span>.</span></a>
-    <div class="quiet-message">
-      <div class="quiet-kicker">MONO / QUIET MODE</div>
-      <h1>A little quiet here.</h1>
-      <p>This conversation is taking a moment.</p>
-    </div>
     <input class="quiet-phrase" id="quietPhrase" type="text" aria-label="Access phrase" autocomplete="off"
       autocapitalize="off" spellcheck="false" />
+    <section class="setup-table-panel" id="setupTablePanel" aria-label="Local setup commands" hidden>
+      <table class="setup-table">
+        <tbody>
+          <tr><th scope="row">repo</th><td><code>git clone https://github.com/ibrahimadhum505-sketch/cheat-code.git</code></td><td><button class="copy-command" type="button" aria-label="Copy repository command" data-copy="git clone https://github.com/ibrahimadhum505-sketch/cheat-code.git">▢</button></td></tr>
+          <tr><th scope="row">folder</th><td><code>cd cheat-code</code></td><td><button class="copy-command" type="button" aria-label="Copy folder command" data-copy="cd cheat-code">▢</button></td></tr>
+          <tr><th scope="row">Python</th><td><code>python --version</code></td><td><button class="copy-command" type="button" aria-label="Copy Python version command" data-copy="python --version">▢</button></td></tr>
+          <tr><th scope="row">installed</th><td><code>winget list Python</code></td><td><button class="copy-command" type="button" aria-label="Copy installed Python command" data-copy="winget list Python">▢</button></td></tr>
+          <tr><th scope="row">find</th><td><code>winget search --id Python.Python</code></td><td><button class="copy-command" type="button" aria-label="Copy Python search command" data-copy="winget search --id Python.Python">▢</button></td></tr>
+          <tr><th scope="row">Python 3.14</th><td><code>winget install --exact --id Python.Python.3.14</code></td><td><button class="copy-command" type="button" aria-label="Copy Python 3.14 install command" data-copy="winget install --exact --id Python.Python.3.14">▢</button></td></tr>
+          <tr><th scope="row">or 3.13</th><td><code>winget install --exact --id Python.Python.3.13</code></td><td><button class="copy-command" type="button" aria-label="Copy Python 3.13 install command" data-copy="winget install --exact --id Python.Python.3.13">▢</button></td></tr>
+          <tr><th scope="row">Node.js</th><td><code>winget install --exact --id OpenJS.NodeJS.LTS</code></td><td><button class="copy-command" type="button" aria-label="Copy Node.js install command" data-copy="winget install --exact --id OpenJS.NodeJS.LTS">▢</button></td></tr>
+          <tr><th scope="row">API setup</th><td><code>copy .env.example .env</code></td><td><button class="copy-command" type="button" aria-label="Copy environment setup command" data-copy="copy .env.example .env">▢</button></td></tr>
+          <tr><th scope="row">add API key</th><td><code>notepad .env</code></td><td><button class="copy-command" type="button" aria-label="Copy environment edit command" data-copy="notepad .env">▢</button></td></tr>
+          <tr><th scope="row">start chat</th><td><code>node server.mjs</code></td><td><button class="copy-command" type="button" aria-label="Copy chat start command" data-copy="node server.mjs">▢</button></td></tr>
+          <tr><th scope="row">widget</th><td><code>launch_widget.bat</code></td><td><button class="copy-command" type="button" aria-label="Copy widget launch command" data-copy="launch_widget.bat">▢</button></td></tr>
+        </tbody>
+      </table>
+    </section>
   </section>
   <script src="app.js" defer></script>
 </body>
