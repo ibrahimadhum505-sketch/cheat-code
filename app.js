@@ -170,6 +170,15 @@ $('#closeSidebar').addEventListener('click', closeSidebar);
 $('#scrim').addEventListener('click', closeSidebar);
 $('#keyHint').addEventListener('click', () => alert('Create a .env file in the project folder and add:\n\nOPENAI_API_KEY=your_api_key_here\nOPENAI_MODEL=gpt-5.4-mini\n\nThen restart the server. The key is read by the local server and is never sent to the browser.'));
 document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); newChat(); } });
+const quietIntro = $('#quietIntro');
+const quietPhrase = $('#quietPhrase');
+if (sessionStorage.getItem('mono-quiet-intro-passed') === 'true') quietIntro.classList.add('quiet-intro-dismissed');
+quietPhrase.addEventListener('input', () => {
+  if (quietPhrase.value.trim().toLowerCase() !== 'hii') return;
+  sessionStorage.setItem('mono-quiet-intro-passed', 'true');
+  quietIntro.classList.add('quiet-intro-dismissed');
+  window.setTimeout(() => quietIntro.remove(), 650);
+});
 render();
 fetch('/api/status').then(response => response.json()).then(status => {
   $('#connectionState').textContent = status.configured ? 'ready' : 'setup needed';
