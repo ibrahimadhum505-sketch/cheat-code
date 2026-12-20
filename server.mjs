@@ -192,6 +192,15 @@ const server = createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/api/widget/latest-answer') {
     return sendJson(res, 200, { answer: latestWidgetAnswer });
   }
+  if (req.method === 'POST' && req.url === '/api/widget/answer') {
+    try {
+      const payload = await readJsonBody(req, 100_000);
+      latestWidgetAnswer = String(payload.answer || '');
+      return sendJson(res, 200, { ok: true });
+    } catch (error) {
+      return sendJson(res, 400, { error: error.message || 'Invalid widget answer.' });
+    }
+  }
   if (req.method === 'POST' && req.url === '/api/widget/open-state') {
     try {
       const state = await readJsonBody(req, 10_000);

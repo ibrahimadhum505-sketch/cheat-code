@@ -23,3 +23,6 @@
 .quiet-intro-dismissed{transform:translateY(-100%);pointer-events:none}
 @media(max-width:600px){.quiet-brand{top:19px;left:19px}.quiet-phrase{width:min(276px,calc(100vw - 36px))}.setup-table-panel{left:10px;bottom:10px;width:calc(100vw - 20px);max-height:58vh}.setup-table th{width:75px}.setup-table th,.setup-table td{padding:4px 5px}.setup-table code{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.quiet-intro{transition-duration:.01ms}}
+.widget-connect{display:block;margin:9px 0 0 12px;padding:0;border:0;background:none;color:#5c5c57;font:10px var(--sans);cursor:pointer}
+.widget-connect:hover{text-decoration:underline}
+.widget-connect:disabled{color:#3e8064;cursor:default;text-decoration:none}

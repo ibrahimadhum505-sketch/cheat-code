@@ -1,5 +1,7 @@
 const API_BASE_URL = 'https://cheat-code-7y09.onrender.com';
 const apiUrl = (path) => `${API_BASE_URL}${path}`;
+const WIDGET_BASE_URL = 'http://127.0.0.1:3000';
+const widgetUrl = (path) => `${WIDGET_BASE_URL}${path}`;
 const $ = (selector) => document.querySelector(selector);
 const storeKey = 'mono-chat-v1';
 const number = (value) => new Intl.NumberFormat('en-US').format(value || 0);
@@ -10,6 +12,9 @@ let widgetOpen = false;
 let screenBusy = false;
 let widgetToastTimer = 0;
 let widgetShortcutQueue = Promise.resolve();
+let widgetConnected = false;
+let widgetEventStream = null;
+let widgetHeartbeatTimer = 0;
 
 function loadState() {
   try {
@@ -171,6 +176,7 @@ $('#openSidebar').addEventListener('click', () => { $('#sidebar').classList.add(
 $('#closeSidebar').addEventListener('click', closeSidebar);
 $('#scrim').addEventListener('click', closeSidebar);
 $('#keyHint').addEventListener('click', () => alert('Create a .env file in the project folder and add:\n\nOPENAI_API_KEY=your_api_key_here\nOPENAI_MODEL=gpt-5.4-mini\n\nThen restart the server. The key is read by the local server and is never sent to the browser.'));
+$('#connectWidget').addEventListener('click', connectLocalWidget);
 document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); newChat(); } });
 const quietIntro = $('#quietIntro');
 const quietPhrase = $('#quietPhrase');
@@ -214,9 +220,9 @@ function showWidgetToast(message) {
   if (!document.hasFocus()) {
     toast.hidden = true;
     clearTimeout(widgetToastTimer);
-    fetch(apiUrl('/api/widget/toast'), {
+    fetch(widgetUrl('/api/widget/toast'), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: message })
+      body: JSON.stringify({ text: message }), targetAddressSpace: 'loopback'
     }).catch(() => {});
     return;
   }
@@ -228,10 +234,48 @@ function showWidgetToast(message) {
 
 function setWidgetStatus(message) { $('#widgetStatus').textContent = message; }
 
+async function connectLocalWidget() {
+  const button = $('#connectWidget');
+  button.disabled = true;
+  button.textContent = 'Connecting…';
+  try {
+    const response = await fetch(widgetUrl('/api/widget/client-heartbeat'), {
+      method: 'POST',
+      targetAddressSpace: 'loopback'
+    });
+    if (!response.ok) throw new Error('Start the local Node server with node server.mjs first.');
+    widgetConnected = true;
+    button.textContent = 'Companion connected';
+    widgetEventStream?.close();
+    widgetEventStream = new EventSource(widgetUrl('/api/widget/events'));
+    widgetEventStream.onmessage = message => {
+      let event;
+      try { event = JSON.parse(message.data); } catch { return; }
+      widgetShortcutQueue = widgetShortcutQueue.then(() => handleWidgetShortcut(event)).catch(() => {});
+    };
+    widgetEventStream.onerror = () => {
+      widgetConnected = false;
+      clearInterval(widgetHeartbeatTimer);
+      button.disabled = false;
+      button.textContent = 'Reconnect local companion';
+    };
+    announceWidgetClient();
+    clearInterval(widgetHeartbeatTimer);
+    widgetHeartbeatTimer = window.setInterval(announceWidgetClient, 3000);
+    renderScreenWidget();
+  } catch (error) {
+    button.disabled = false;
+    button.textContent = error instanceof TypeError ? 'Allow local access, then retry' : 'Start local server, then retry';
+    button.title = error.message || 'Could not connect to the local companion.';
+  }
+}
+
 function syncWidgetHelperState() {
-  fetch(apiUrl('/api/widget/open-state'), {
+  if (!widgetConnected) return;
+  fetch(widgetUrl('/api/widget/open-state'), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ open: widgetOpen, framesAvailable: screenFrames.length > 0 })
+    body: JSON.stringify({ open: widgetOpen, framesAvailable: screenFrames.length > 0 }),
+    targetAddressSpace: 'loopback'
   }).catch(() => {});
 }
 
@@ -273,7 +317,7 @@ async function captureScreenFrame() {
   setWidgetStatus('Capturing screen…');
   try {
     await new Promise(resolve => setTimeout(resolve, 150));
-    const response = await fetch(apiUrl('/api/widget/capture'), { method: 'POST' });
+    const response = await fetch(widgetUrl('/api/widget/capture'), { method: 'POST', targetAddressSpace: 'loopback' });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not capture the screen.');
     screenFrames.push(data.frame);
@@ -304,6 +348,10 @@ async function sendScreenFrames() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not read the captured frames.');
     const answer = String(data.answer || '').trim();
+    fetch(widgetUrl('/api/widget/answer'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer }), targetAddressSpace: 'loopback'
+    }).catch(() => {});
     const chat = activeChat();
     if (!chat.messages.length) {
       chat.title = `Screen question · ${frameCount} frame${frameCount === 1 ? '' : 's'}`;
@@ -345,15 +393,9 @@ function handleWidgetShortcut(event) {
   else if (event.action === 'clear') clearScreenFrames();
 }
 
-const widgetEventStream = new EventSource(apiUrl('/api/widget/events'));
-widgetEventStream.onmessage = message => {
-  let event;
-  try { event = JSON.parse(message.data); } catch { return; }
-  widgetShortcutQueue = widgetShortcutQueue.then(() => handleWidgetShortcut(event)).catch(() => {});
-};
-
 setWidgetOpen(false, false);
 renderScreenWidget();
-function announceWidgetClient() { fetch(apiUrl('/api/widget/client-heartbeat'), { method: 'POST', keepalive: true }).catch(() => {}); }
-announceWidgetClient();
-setInterval(announceWidgetClient, 3000);
+function announceWidgetClient() {
+  if (!widgetConnected) return;
+  fetch(widgetUrl('/api/widget/client-heartbeat'), { method: 'POST', keepalive: true, targetAddressSpace: 'loopback' }).catch(() => {});
+}
