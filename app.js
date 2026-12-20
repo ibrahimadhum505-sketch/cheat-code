@@ -395,6 +395,7 @@ function handleWidgetShortcut(event) {
 
 setWidgetOpen(false, false);
 renderScreenWidget();
+if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') connectLocalWidget();
 function announceWidgetClient() {
   if (!widgetConnected) return;
   fetch(widgetUrl('/api/widget/client-heartbeat'), { method: 'POST', keepalive: true, targetAddressSpace: 'loopback' }).catch(() => {});
