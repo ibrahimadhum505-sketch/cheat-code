@@ -217,19 +217,13 @@ fetch(apiUrl('/api/status')).then(response => response.json()).then(status => {
 
 function showWidgetToast(message) {
   const toast = $('#widgetToast');
-  if (!document.hasFocus()) {
-    toast.hidden = true;
-    clearTimeout(widgetToastTimer);
-    fetch(widgetUrl('/api/widget/toast'), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: message }), targetAddressSpace: 'loopback'
-    }).catch(() => {});
-    return;
-  }
-  toast.textContent = message;
-  toast.hidden = false;
+  toast.hidden = true;
   clearTimeout(widgetToastTimer);
-  widgetToastTimer = setTimeout(() => { toast.hidden = true; }, 1100);
+  if (!widgetConnected) return;
+  fetch(widgetUrl('/api/widget/toast'), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: message }), targetAddressSpace: 'loopback'
+  }).catch(() => {});
 }
 
 function setWidgetStatus(message) { $('#widgetStatus').textContent = message; }

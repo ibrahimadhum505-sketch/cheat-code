@@ -267,7 +267,7 @@ def show_desktop_toast(root, message):
     window.overrideredirect(True)
     window.attributes('-topmost', True)
     window.configure(bg='#ffffff')
-    tk.Label(window, text=message, bg='#ffffff', fg='#777771', font=('Consolas', 12), padx=20, pady=12).pack()
+    tk.Label(window, text=message, bg='#ffffff', fg='#777771', font=('Consolas', 10), padx=12, pady=7).pack()
     window.update_idletasks()
     x = max(0, (window.winfo_screenwidth() - window.winfo_width()) // 2)
     y = max(0, (window.winfo_screenheight() - window.winfo_height()) // 2)
