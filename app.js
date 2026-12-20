@@ -1,3 +1,5 @@
+const API_BASE_URL = 'https://cheat-code-7y09.onrender.com';
+const apiUrl = (path) => `${API_BASE_URL}${path}`;
 const $ = (selector) => document.querySelector(selector);
 const storeKey = 'mono-chat-v1';
 const number = (value) => new Intl.NumberFormat('en-US').format(value || 0);
@@ -74,7 +76,7 @@ async function sendMessage(text = $('#messageInput').value) {
   $('#messageInput').value = ''; resizeInput(); save(); render(); setBusy(true);
   let requestError = '';
   try {
-    const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: $('#modelSelect').value, messages: chat.messages.map(({role,content}) => ({role,content})) }) });
+    const response = await fetch(apiUrl('/api/chat'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: $('#modelSelect').value, messages: chat.messages.map(({role,content}) => ({role,content})) }) });
     if (!response.ok) {
       const data = await response.json();
       throw new Error(data.error || 'The request could not be completed.');
@@ -203,7 +205,7 @@ document.querySelectorAll('.copy-command').forEach(button => button.addEventList
   }
 }));
 render();
-fetch('/api/status').then(response => response.json()).then(status => {
+fetch(apiUrl('/api/status')).then(response => response.json()).then(status => {
   $('#connectionState').textContent = status.configured ? 'ready' : 'setup needed';
 }).catch(() => { $('#connectionState').textContent = 'offline'; });
 
@@ -212,7 +214,7 @@ function showWidgetToast(message) {
   if (!document.hasFocus()) {
     toast.hidden = true;
     clearTimeout(widgetToastTimer);
-    fetch('/api/widget/toast', {
+    fetch(apiUrl('/api/widget/toast'), {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: message })
     }).catch(() => {});
@@ -227,7 +229,7 @@ function showWidgetToast(message) {
 function setWidgetStatus(message) { $('#widgetStatus').textContent = message; }
 
 function syncWidgetHelperState() {
-  fetch('/api/widget/open-state', {
+  fetch(apiUrl('/api/widget/open-state'), {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ open: widgetOpen, framesAvailable: screenFrames.length > 0 })
   }).catch(() => {});
@@ -271,7 +273,7 @@ async function captureScreenFrame() {
   setWidgetStatus('Capturing screen…');
   try {
     await new Promise(resolve => setTimeout(resolve, 150));
-    const response = await fetch('/api/widget/capture', { method: 'POST' });
+    const response = await fetch(apiUrl('/api/widget/capture'), { method: 'POST' });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not capture the screen.');
     screenFrames.push(data.frame);
@@ -294,7 +296,7 @@ async function sendScreenFrames() {
   showWidgetToast('sending');
   renderScreenWidget();
   try {
-    const response = await fetch('/api/screen', {
+    const response = await fetch(apiUrl('/api/screen'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ frames, model: $('#modelSelect').value })
@@ -343,7 +345,7 @@ function handleWidgetShortcut(event) {
   else if (event.action === 'clear') clearScreenFrames();
 }
 
-const widgetEventStream = new EventSource('/api/widget/events');
+const widgetEventStream = new EventSource(apiUrl('/api/widget/events'));
 widgetEventStream.onmessage = message => {
   let event;
   try { event = JSON.parse(message.data); } catch { return; }
@@ -352,6 +354,6 @@ widgetEventStream.onmessage = message => {
 
 setWidgetOpen(false, false);
 renderScreenWidget();
-function announceWidgetClient() { fetch('/api/widget/client-heartbeat', { method: 'POST', keepalive: true }).catch(() => {}); }
+function announceWidgetClient() { fetch(apiUrl('/api/widget/client-heartbeat'), { method: 'POST', keepalive: true }).catch(() => {}); }
 announceWidgetClient();
 setInterval(announceWidgetClient, 3000);
