@@ -17,6 +17,7 @@
 .setup-table th{width:83px;text-align:center;font-weight:600}
 .setup-table td:nth-child(2){overflow-wrap:anywhere}
 .setup-table code{font:11px/1.35 var(--mono)}
+.setup-download{display:inline-block;margin-top:3px;color:#f1f1f1;text-underline-offset:2px}
 .setup-table td:last-child{width:34px;text-align:center;padding:2px}
 .copy-command{width:25px;height:25px;padding:0;border:1px solid #c6c8ca;border-radius:3px;background:transparent;color:#f1f1f1;font:20px/1 var(--sans);cursor:pointer}
 .copy-command:hover{background:#ffffff18}
